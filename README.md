@@ -4,14 +4,14 @@ An internal admin tool for a fictional e-commerce business: manage products, mon
 process orders, track stock movements and view basic analytics. Built with HTML5, CSS3 and
 vanilla JavaScript (ES modules). No framework, no build step, no dependencies.
 
-**Live demo:** _add your deployment link here_
+**Live demo:** https://stockflow-smart-inventory-order-man.vercel.app/
 
 ## Setup
 
 ES modules do not load from `file://`, so serve the folder over HTTP.
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Avishek-Pratyay/StockFlow-Smart-Inventory-Order-Management-System-/
 cd stockflow
 python3 -m http.server 8000     # or: npx serve .
 ```
