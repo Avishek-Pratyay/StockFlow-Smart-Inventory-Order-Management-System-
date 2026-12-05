@@ -23,7 +23,7 @@ function productForm(store, product) {
       <datalist id="categories">${listCategories(store.read().products).map((c) => html`<option value="${c}">`)}</datalist>
     </div>`,
     onSubmit: (values) => {
-      if (product) updateProduct(store, product.id, values);
+      if (product) updateProduct(store, product.id, values, { shownStock: product.stock });
       else createProduct(store, values);
       toast(product ? 'Product updated.' : 'Product added.');
     },

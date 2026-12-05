@@ -51,6 +51,7 @@ main { padding: 24px; width: 100%; max-width: 1200px; min-width: 0; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
 .btn-danger { color: var(--danger); }
 .btn-small { padding: 3px 9px; font-size: .85rem; }
+.actions select { width: auto; padding: 3px 6px; font-size: .85rem; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
   border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
@@ -89,6 +90,7 @@ dialog { border: 1px solid var(--border); border-radius: 14px; background: var(-
   width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 20px; }
 dialog::backdrop { background: rgb(0 0 0 / .5); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+dialog h2:not(:first-child) { margin-top: 18px; }
 .full { grid-column: 1 / -1; }
 .error { color: var(--danger); font-size: .82rem; margin: 4px 0 0; }
 .form-error { background: var(--danger-soft); color: var(--danger); border-radius: 8px; padding: 9px 12px; }
@@ -125,7 +127,7 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
   thead { display: none; }
   tr { border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; }
   td, td.num { display: flex; justify-content: space-between; gap: 12px; text-align: right; padding: 6px 0; }
-  td::before { content: attr(data-label); color: var(--muted); font-size: .8rem; text-align: left; }
+  td::before { flex-shrink: 0; content: attr(data-label); color: var(--muted); font-size: .8rem; text-align: left; }
   td .actions { justify-content: flex-end; }
 }
 @media (max-width: 480px) {

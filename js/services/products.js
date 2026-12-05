@@ -25,14 +25,22 @@ export function insertProduct(state, input, at = new Date()) {
 export const createProduct = (store, input, at) =>
   store.transaction((state) => insertProduct(state, input, at));
 
-export function updateProduct(store, id, input, at = new Date()) {
+/**
+ * @param {number} [options.shownStock] stock value the edit form was opened with. It stops a
+ *   stale form from overwriting changes made meanwhile (for example an order in another tab).
+ */
+export function updateProduct(store, id, input, { shownStock, at = new Date() } = {}) {
   return store.transaction((state) => {
     const product = findProduct(state, id);
     const { stock, ...fields } = validateProduct(input, state.products, id);
 
     const changed = Object.keys(fields).filter((key) => product[key] !== fields[key]);
     Object.assign(product, fields);
-    const stockChange = stock - product.stock;
+    const stockUntouched = shownStock !== undefined && stock === shownStock;
+    if (!stockUntouched && shownStock !== undefined && product.stock !== shownStock) {
+      throw new AppError(`Stock changed to ${product.stock} while you were editing. Reopen the form and try again.`);
+    }
+    const stockChange = stockUntouched ? 0 : stock - product.stock;
     if (stockChange !== 0) {
       moveStock(state, product, stockChange, 'Edited in product form', at);
       changed.push('stock');

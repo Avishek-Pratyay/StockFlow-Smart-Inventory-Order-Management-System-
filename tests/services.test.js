@@ -203,3 +203,12 @@ test('demo data seeds consistently', () => {
     assert.equal(sum, p.stock);
   }
 });
+
+test('editing a product does not overwrite stock changed after the form was opened', () => {
+  const { store, product, stock, order } = setup();
+  order(2); // happens elsewhere while the edit form still shows 5
+  updateProduct(store, product.id, input({ name: 'Renamed' }), { shownStock: 5 });
+  assert.equal(stock(), 3);
+  assert.throws(() => updateProduct(store, product.id, input({ stock: '9' }), { shownStock: 5 }), /changed to 3/);
+  assert.equal(stock(), 3);
+});
