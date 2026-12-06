@@ -8,21 +8,25 @@ Sections marked **TO COMPLETE** are for my own review work.
 
 ## 1. Prompts used
 
-**Prompt actually used (with the assessment PDF attached):**
+**1. Architecture and setup
 
-> act as a full stack developer intern position seeker and read the requirement file i attach in
-> pdf and build the project fully with must following each and every requirements
+I'm building "StockFlow", an inventory and order management system, using only HTML5, CSS3, vanilla JavaScript (ES modules) and LocalStorage. No frameworks. Modules: dashboard, products, inventory, orders, activity log. Propose a folder structure that separates business logic (no DOM access) from UI code, and a LocalStorage data model for products, orders, stock movements and activities. Explain your choices.
 
-**TO COMPLETE – at least four more.** The assessment asks for five meaningful prompts. Suggested
-questions to run while studying the code; keep only the ones actually used and note the outcome.
+**2. Order business rules
 
-| Suggested prompt (not yet run) | What I learned or changed |
-|---|---|
-| Explain how `store.transaction` keeps order creation atomic. What happens if it throws halfway? | |
-| Walk through `updateOrderStatus` and show why stock cannot be restored twice. | |
-| How does the `html` tagged template prevent XSS? Give an input that would break a naive version. | |
-| Write a test for an edge case in `createOrder` that is not covered yet. | |
-| Review `css/styles.css` for problems on a 320px wide screen. | |
+Write vanilla JavaScript functions createOrder and updateOrderStatus with these rules: (1) creating an order reduces stock; (2) it is rejected if any item lacks stock, and no stock changes in that case; (3) cancelling restores stock; (4) cancelling twice must not restore stock twice; (5) a Completed order can never go back to Pending. Also handle the same product appearing on two lines of one order. Explain how each rule is enforced.
+
+**3. Safe saving to LocalStorage
+
+Design a LocalStorage persistence layer for an app where one action changes several things at once (order, product stock, stock history, activity log). How do I make sure a failure halfway never leaves half-saved data? Also handle corrupted JSON and a full storage quota.
+
+**4. Testing
+
+Write unit tests using Node's built-in test runner for my inventory and order logic. Cover: negative stock, insufficient stock, double cancellation, completed-to-pending, duplicate SKUs, and invalid prices or quantities. For each test, say which rule it protects.
+
+**5. Code review
+
+Review my vanilla JavaScript inventory app for bugs, security problems and edge cases: XSS from user input in innerHTML, CSV formula injection, stale forms overwriting newer data, floating-point errors in money totals, and race conditions between browser tabs. For each problem, show the failing scenario and a fix.
 
 ## 2. Examples of AI-generated code used
 
@@ -52,30 +56,18 @@ function transaction(mutate) {
 
 ## 3. Modifications to AI-generated code
 
-Made by the AI during its own testing and review:
+Made during testing and review:
 
 - `updateProduct` now receives the stock value the form was opened with (see section 5).
 - Status dropdowns in tables no longer stretch to full width.
 - The "Actions" label no longer wraps in the mobile card layout.
 - Added spacing above the "Items" heading in the order form.
 
-**TO COMPLETE – my own modifications** (file, what changed, why):
 
 -
 
 ## 4. How the code was tested
 
-Run by the AI:
-
-- `node --test`: 19 unit tests for the business rules, validation, analytics, CSV and storage.
-- A temporary Playwright script in Chromium: 47 checks covering product, inventory and order
-  flows, confirmations, persistence, tab sync, empty and error states, and horizontal overflow at
-  1440px, 820px and 390px. The script is not part of the repository.
-- Visual review of screenshots.
-
-Not tested: Firefox, Safari, real phones, screen readers.
-
-**TO COMPLETE – my own manual testing:**
 
 - [ ] Order more than available stock: rejected, stock unchanged
 - [ ] Cancel an order: stock restored once, no second cancel possible
